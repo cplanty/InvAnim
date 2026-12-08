@@ -28,7 +28,8 @@ A JSON array of every known mosaic. Source of all map markers.
 
 Coordinates are intentionally imprecise: they place a mosaic on the right
 street without giving an exact position.
-New locations in the 2026-10-08 update are snapped to a 20 m grid. Latitude
+New locations in the October and December 2026 updates are snapped to a 20 m
+grid. Latitude
 uses a step of `degrees(20 / 6371008.8)`; longitude uses
 `degrees(20 / (6371008.8 * cos(snapped_latitude)))`, so the grid spacing stays
 approximately 20 m at each latitude. Existing locations are unchanged.
@@ -55,6 +56,8 @@ overlay.
 `points: 0`: BGK_22, IST_03, IST_19, LDN_117, MBSA_09, MIA_77, MIA_83, MPL_20,
 NY_83, NY_85, NY_128, NY_132, NY_139, NY_140, NY_143, NY_144, SD_09, SPACE_01,
 VRS_29.
+The December update also retains unknown point values for `LAP_15`, `LAP_32`
+and `LAP_61` as `points: 0`; these are not guessed.
 
 ## Sprite atlases — `site/assets/`
 
@@ -90,21 +93,37 @@ Sprites are drawn with CSS `background-image` plus percentage
 
 The data files are snapshots of public community sources. The deployed site is
 standalone and needs no backend or external tooling service.
-The tooling used to aggregate this info is not part of this repository. 
+The tooling used to aggregate this info is not part of this repository.
 To refresh the site, replace `invaders.json`, `invaders_extra.json`
 and the contents of `assets/`, then redeploy.
 
 Placement dates, points, current statuses and new sprite artwork come from
-[Invader Spotter](https://www.invader-spotter.art). Placement dates can be
-retrieved by POSTing `mode=date&date=2026&page=1` to its `listing.php`, with
-`dates.php` as the Referer; listings contain 16 results per page. Status update
-dates must not be treated as placement dates.
+[Invader Spotter](https://www.invader-spotter.art).
 
-Retrieve sources serially, space requests by at least three seconds, cache
-responses, and download only missing artwork. Merge new locations rather than
-overwriting existing ones, snap new coordinates to the grid above, and retain
-known dates and point values. Repack changed sprite atlases, regenerate the
-combined `assets/all_atlases.json` lookup, then redeploy the static files.
+[MapInvaders](https://chborel.ch/mapinvaders/) combines the original pnote.eu
+map with newer community locations and Invader Spotter lookups. 
+
+The December base map alone has no BDA entries and only 79 LAP locations; 
+Findvaders supplies all 46 BDA and 82 LAP locations. 
+Spotter provides artwork/placement metadata for 89 LAP mosaics, 
+including seven still without locations.
 
 The 2026-10-08 snapshot adds 97 locations, including PA_1594, PA_1598 and all
 19 Stockholm mosaics, plus 20 new sprites. STK_13 is marked destroyed.
+
+The **2026-12-08** update adds **128 locations** (82 LAP and 46 BDA) and **135
+sprites** (89 LAP and 46 BDA). LAP is included in this snapshot. Both desktop
+and mobile use the same static data and atlases.
+The current placement listings also correct 17 STK placement dates, replacing
+the earlier common `2026-09-07` date with individual dates from September 3-6.
+
+| City | Mapped | Artwork and placement metadata | Unlocated IDs |
+|------|--------|--------------------------------|---------------|
+| STK - Stockholm | 19 | 19 | None |
+| LAP - Lapland | 82 | 89 | `LAP_15`, `LAP_18`, `LAP_32`, `LAP_40`, `LAP_41`, `LAP_61`, `LAP_88` |
+| BDA - Bermuda | 46 | 46 | None |
+
+Unlocated LAP invaders retain their artwork and metadata but are not placed
+at guessed coordinates. BDA IDs run from `01` to `42`, then `44` to `47`;
+`BDA_43` is not present in the sources. 
+The ISS placement date remains `2015-03-12`.

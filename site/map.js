@@ -564,7 +564,7 @@ let animationState = {
         'TLS': 10, 'CAPF': 13, 'GRN': 13, 'SP': 13, 'POTI': 13,
         'WN': 13, 'MUN': 13, 'SL': 13, 'DJN': 13, 'MLB': 13,
         'MEN': 13, 'MLGA': 13, 'FAO': 13, 'GRU': 12, 'CCU': 12,
-        'LIL': 11,
+        'LIL': 11, 'LAP': 8, 'BDA': 13,
     },
     autoPanZoomDefault: 14,
     scrubbing: false,      // true while the progress slider is being dragged
@@ -702,7 +702,7 @@ function updateStatsOverlay(id, inv) {
 const CITY_NAMES = {
     'AIX': 'Aix-en-Provence', 'AMI': 'Amiens', 'AMS': 'Amsterdam', 'ANVR': 'Anvers',
     'ANZR': 'Anzère', 'AVI': 'Avignon', 'BAB': 'Biarritz-Anglet-Bayonne', 'BBO': 'Bilbao',
-    'BGK': 'Bangkok', 'BRC': 'Barcelona', 'BRL': 'Berlin', 'BRN': 'Bern', 'BSL': 'Basel',
+    'BDA': 'Bermuda', 'BGK': 'Bangkok', 'BRC': 'Barcelona', 'BRL': 'Berlin', 'BRN': 'Bern', 'BSL': 'Basel',
     'BT': 'Bhutan', 'BTA': 'Bastia', 'BXL': 'Bruxelles', 'CAPF': 'Cap Ferret',
     'CAZ': 'Côte d\'Azur', 'CCU': 'Cancún', 'CHAR': 'Charleroi', 'CLR': 'Clermont-Ferrand',
     'CON': 'Contis-Les-Bains', 'DHK': 'Dhaka', 'DIJ': 'Dijon', 'DJBA': 'Djerba',
@@ -710,7 +710,7 @@ const CITY_NAMES = {
     'FRQ': 'Forcalquier', 'FTBL': 'Fontainebleau', 'GNV': 'Genève', 'GRN': 'Grenoble',
     'GRTI': 'Grumeti', 'GRU': 'Grude', 'HALM': 'Halmstad', 'HK': 'Hong Kong',
     'IST': 'Istanbul', 'KAT': 'Katmandou', 'KLN': 'Köln', 'LA': 'Los Angeles',
-    'LBR': 'Luberon', 'LCT': 'La Ciotat', 'LDN': 'London', 'LIL': 'Lille',
+    'LAP': 'Lapland', 'LBR': 'Luberon', 'LCT': 'La Ciotat', 'LDN': 'London', 'LIL': 'Lille',
     'LJU': 'Ljubljana', 'LSN': 'Lausanne', 'LY': 'Lyon', 'MAN': 'Manchester',
     'MARS': 'Marseille', 'MBSA': 'Mombasa', 'MEN': 'Menorca', 'MIA': 'Miami',
     'MLB': 'Melbourne', 'MLGA': 'Málaga', 'MPL': 'Montpellier', 'MRAK': 'Marrakech',

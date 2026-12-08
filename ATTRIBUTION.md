@@ -29,12 +29,17 @@ The placement dates (`date_pos`) and point values (`points`) in
 `site/invaders_extra.json` are derived from
 **[invader-spotter.art](https://www.invader-spotter.art)**, a community
 reference maintained by its own authors and contributors.
-New Paris and Stockholm sprite artwork is also sourced from that site.
+New Paris, Stockholm, Lapland and Bermuda sprite artwork is also sourced
+from that site.
 
 ## Mosaic locations
 
 Mosaic locations in `site/invaders.json` are community-sourced and stored as
 deliberately obfuscated coordinates (`obf_lat` / `obf_lng`).
+Recent additions are aggregated from
+[MapInvaders](https://chborel.ch/mapinvaders/) and its public community
+coordinate supplements, including its Findvaders mirror. New locations are
+snapped to a 20 m grid before publication.
 
 ## The mosaics themselves
 
