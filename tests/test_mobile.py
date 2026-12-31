@@ -281,6 +281,53 @@ class MobileBrowserTests(unittest.TestCase):
         self.assertEqual(page.locator('link[href="map.css"]').count(), 1)
         self.assertFalse(page.evaluate("animationState.isPlaying"))
 
+    def test_refreshed_paris_and_lapland_play_in_both_versions(self):
+        paris_ids = ["PA_1599", "PA_1600", "PA_1601"]
+        for entry in ("index.html", "mobile.html"):
+            with self.subTest(entry=entry):
+                page = self.new_page(reduced_motion="reduce")
+                page.goto(f"{self.base_url}/{entry}?tileset=none&id=PA_1599")
+                page.wait_for_function("""animationState.atlases &&
+                    animationState.extraData && invaders.PA_1599""")
+                self.assertEqual(page.evaluate("getPAList().slice(-3)"), paris_ids)
+                all_ids = page.evaluate("getAllList()")
+                for invader_id in paris_ids + ["LAP_32"]:
+                    self.assertIn(invader_id, all_ids)
+                self.assertNotIn("BDA_43", all_ids)
+                self.assertEqual(
+                    page.evaluate("animationState.extraData.LAP_32.points"), 30
+                )
+                self.assertEqual(
+                    page.evaluate("animationState.extraData.BDA_43"),
+                    {"date_pos": "2026-11-11", "points": 100},
+                )
+                artwork = page.evaluate("""async ids => {
+                    const results = [];
+                    for (const id of ids) {
+                        const info = animationState.atlases[id];
+                        const image = new Image();
+                        image.src = `assets/${info.atlas}.avif`;
+                        await image.decode();
+                        const canvas = document.createElement('canvas');
+                        canvas.width = canvas.height = 128;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(image, info.x, info.y, info.w, info.h,
+                            0, 0, 128, 128);
+                        results.push(ctx.getImageData(0, 0, 128, 128).data
+                            .some((value, index) => index % 4 === 3 && value > 0));
+                    }
+                    return results;
+                }""", paris_ids + ["LAP_32", "BDA_43"])
+                self.assertTrue(all(artwork))
+                page.evaluate("ids => startAnimation(ids, 'pa')", paris_ids)
+                page.wait_for_function(
+                    "!animationState.isPlaying && animationState.nextIndex === 3",
+                    timeout=20000,
+                )
+                self.assertEqual(
+                    page.evaluate("animationState.redSquares.length"), 3
+                )
+
     def test_settings_links_switch_both_versions_without_redirects(self):
         page = self.new_page()
         page.goto(f"{self.base_url}/index.html?tileset=none&id=PA_01")

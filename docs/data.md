@@ -56,8 +56,9 @@ overlay.
 `points: 0`: BGK_22, IST_03, IST_19, LDN_117, MBSA_09, MIA_77, MIA_83, MPL_20,
 NY_83, NY_85, NY_128, NY_132, NY_139, NY_140, NY_143, NY_144, SD_09, SPACE_01,
 VRS_29.
-The December update also retains unknown point values for `LAP_15`, `LAP_32`
-and `LAP_61` as `points: 0`; these are not guessed.
+The December update also retains unknown point values for `LAP_15`
+and `LAP_61` as `points: 0`; these are not guessed. `LAP_32` is now
+confirmed at 30 points.
 
 ## Sprite atlases — `site/assets/`
 
@@ -105,8 +106,8 @@ map with newer community locations and Invader Spotter lookups.
 
 The December base map alone has no BDA entries and only 79 LAP locations; 
 Findvaders supplies all 46 BDA and 82 LAP locations. 
-Spotter provides artwork/placement metadata for 89 LAP mosaics, 
-including seven still without locations.
+Spotter provides artwork/placement metadata for 89 LAP mosaics,
+including six still without locations after the December 24 source refresh.
 
 The 2026-10-08 snapshot adds 97 locations, including PA_1594, PA_1598 and all
 19 Stockholm mosaics, plus 20 new sprites. STK_13 is marked destroyed.
@@ -120,10 +121,17 @@ the earlier common `2026-09-07` date with individual dates from September 3-6.
 | City | Mapped | Artwork and placement metadata | Unlocated IDs |
 |------|--------|--------------------------------|---------------|
 | STK - Stockholm | 19 | 19 | None |
-| LAP - Lapland | 82 | 89 | `LAP_15`, `LAP_18`, `LAP_32`, `LAP_40`, `LAP_41`, `LAP_61`, `LAP_88` |
-| BDA - Bermuda | 46 | 46 | None |
+| LAP - Lapland | 83 | 89 | `LAP_15`, `LAP_18`, `LAP_40`, `LAP_41`, `LAP_61`, `LAP_88` |
+| BDA - Bermuda | 46 | 47 | `BDA_43` |
 
 Unlocated LAP invaders retain their artwork and metadata but are not placed
-at guessed coordinates. BDA IDs run from `01` to `42`, then `44` to `47`;
-`BDA_43` is not present in the sources. 
+at guessed coordinates. The **2026-12-31** snapshot imports the
+**2026-12-24** aggregation update: locations, artwork and placement metadata
+for `PA_1599` through `PA_1601` (placed December 17), the newly located
+`LAP_32` with its confirmed 30 points, and artwork/metadata for `BDA_43`
+(placed November 11, 100 points). Paris is now mapped through `PA_1601`.
+`BDA_43` still has no published location in the checked sources, so it is
+not assigned a guessed position or included in map animations.
+Existing map coordinates remain unchanged; the four new locations use
+the same 20 m grid. Both desktop and mobile share this update.
 The ISS placement date remains `2015-03-12`.
